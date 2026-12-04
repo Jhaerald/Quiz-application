@@ -1,0 +1,41 @@
+body { 
+    font-family: Arial, sans-serif; 
+    background: #f4f4f4; 
+    margin: 0; 
+    padding: 20px; 
+}
+
+.container { max-width: 600px; 
+    margin: auto; 
+    background: white; 
+    padding: 20px; 
+    border-radius: 10px; 
+}
+
+input, textarea, button { 
+    width: 100%; 
+    padding: 10px; 
+    margin: 8px 0; 
+    border-radius: 5px; 
+    border: 1px solid #ccc; 
+}
+
+button { 
+    background: #4CAF50; 
+    color: white; 
+    border: none; 
+    cursor: pointer; 
+}
+
+button:hover { 
+    background: #45a049; 
+}
+
+.card { 
+    border: 1px solid #ddd; 
+    padding: 12px; 
+    border-radius: 8px; 
+    margin: 10px 0; 
+}
+
+.error { color: red; } .success { color: green; }

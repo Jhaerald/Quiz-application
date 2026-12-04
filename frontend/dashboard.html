@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Dashboard</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="container">
+            <h2>All Quizzes</h2>
+            <div id="quizList"></div>
+            <h3>Create Quiz</h3>
+            <input id="title" placeholder="Quiz Title">
+            <textarea id="desc" placeholder="Description"></textarea>
+            <button onclick="createQuiz()">Create</button>
+            <p id="msg"></p>
+        </div>
+        <script src="app.js"></script>
+        <script>
+            const API = "http://127.0.0.1:8000";
+            loadQuizzes();
+            async function createQuiz() {
+                const user = JSON.parse(localStorage.getItem("user"));
+                const res = await fetch(`${API}/quizzes`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        title: document.getElementById("title").value,
+                        description: document.getElementById("desc").value,
+                        created_by: user.id
+                    })
+                });
+                if (res.ok) {
+                    document.getElementById("msg").innerText = "Quiz created!";
+                    loadQuizzes();
+                }
+            }
+        </script>
+    </body>
+</html>
